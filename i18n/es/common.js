@@ -110,5 +110,8 @@ Object.assign(window.__I18N, {
 
     /* Mobile call pill */
     "common.callPill.aria": "Llama o envía un texto a Roly Home Services al 770-769-0008",
-    "common.callPill.text": "Llamar o Textear"
+    "common.callPill.text": "Llamar o Textear",
+
+    /* Instant estimate cross-page CTA */
+    "common.cta.instantEstimate": "Prueba el Estimado Instantáneo de 2 Min"
 });

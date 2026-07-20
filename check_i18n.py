@@ -21,7 +21,7 @@ from pathlib import Path
 PAGES = [
     "index", "services", "painting", "presale", "renovations", "partners",
     "gallery", "reviews", "about", "contact", "community", "lp-painting",
-    "privacy", "terms", "vsl", "404",
+    "privacy", "terms", "vsl", "404", "estimate",
 ]
 
 KEY_RE = re.compile(r'"((?:[\w-]+\.)+[\w-]+)"\s*:')

@@ -24,7 +24,19 @@ no build command, output directory is the repo root. Pages are served at their
 
 `index` · `services` · `painting` · `presale` · `renovations` · `partners` ·
 `gallery` · `reviews` · `about` · `contact` · `vsl` · `community` · `privacy` ·
-`terms`
+`terms` · `estimate` · `lp-painting` · `pro-estimate` (internal, unlisted)
+
+## Instant Estimator
+
+`estimate.html` is the public 5-step instant-estimate wizard;
+`pro-estimate.html` is the internal estimate builder (same engine, editable
+rates, drafts, `EST-####` numbering — unlinked and `noindex`, no auth).
+Shared pieces: `estimate-config.js` (the rate card — every price lives here),
+`estimate-engine.js` (pure calculation core). Leads POST to the GoHighLevel
+inbound webhook once `ghlWebhookUrl` (estimate-config.js) and
+`GHL_WEBHOOK_URL` (app.js) are set; until then payloads log to the console.
+Client-facing docs (Spanish): `docs/cotizador-guia-cliente.md` (+ PDF) —
+method, full parameter sheet for rate approval, and GHL setup steps.
 
 ## QA
 

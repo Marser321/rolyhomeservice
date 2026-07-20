@@ -43,6 +43,10 @@ EXPECTED_PAGES = [
 LEGAL_PAGES = ["privacy.html", "terms.html"]
 VISUAL_LIBRARY_PAGES = EXPECTED_PAGES + ["lp-painting.html"]
 
+# Tool pages — full hygiene checks, but they carry their own capture flow
+# instead of the standard #ghlProgressiveForm (so they stay out of check_forms).
+TOOL_PAGES = ["estimate.html"]
+
 # Motion stack expected (in load order) on every page.
 MOTION_STACK = [
     "gsap@3.15.0/dist/gsap.min.js",
@@ -93,7 +97,7 @@ def check_file_exists(base_dir):
     """Check that all expected HTML pages and image assets exist."""
     print(f"\n{Colors.BOLD}1. FILE EXISTENCE CHECK{Colors.END}")
     ok = True
-    for page in EXPECTED_PAGES:
+    for page in EXPECTED_PAGES + TOOL_PAGES:
         path = base_dir / page
         if path.exists():
             p("PASS", f"{page} exists ({path.stat().st_size:,} bytes)")
@@ -117,7 +121,7 @@ def check_prohibited_vocabulary(base_dir):
     """Ensure prohibited words don't appear in any HTML file."""
     print(f"\n{Colors.BOLD}2. VOCABULARY COMPLIANCE (No 'remodel/remodeling'){Colors.END}")
     ok = True
-    for page in EXPECTED_PAGES:
+    for page in EXPECTED_PAGES + TOOL_PAGES:
         path = base_dir / page
         if not path.exists():
             continue
@@ -137,7 +141,7 @@ def check_external_urls(base_dir):
     print(f"\n{Colors.BOLD}3. EXTERNAL URL AUDIT (No Unsplash/stock URLs){Colors.END}")
     ok = True
     stock_patterns = [r"unsplash\.com", r"pexels\.com", r"placeholder\.com"]
-    for page in EXPECTED_PAGES:
+    for page in EXPECTED_PAGES + TOOL_PAGES:
         path = base_dir / page
         if not path.exists():
             continue
@@ -159,7 +163,7 @@ def check_seo_tags(base_dir):
     print(f"\n{Colors.BOLD}4. SEO META TAGS{Colors.END}")
     ok = True
     titles = {}
-    for page in EXPECTED_PAGES:
+    for page in EXPECTED_PAGES + TOOL_PAGES:
         path = base_dir / page
         if not path.exists():
             continue
@@ -197,7 +201,7 @@ def check_brand_consistency(base_dir):
         (REQUIRED_SLOGAN, "Slogan"),
         (REQUIRED_PHONE, "Phone"),
     ]
-    for page in EXPECTED_PAGES:
+    for page in EXPECTED_PAGES + TOOL_PAGES:
         path = base_dir / page
         if not path.exists():
             continue
@@ -249,7 +253,7 @@ def check_duplicate_ids(base_dir):
     """Check for duplicate IDs within each page."""
     print(f"\n{Colors.BOLD}7. DUPLICATE ID CHECK{Colors.END}")
     ok = True
-    for page in EXPECTED_PAGES:
+    for page in EXPECTED_PAGES + TOOL_PAGES:
         path = base_dir / page
         if not path.exists():
             continue
@@ -268,7 +272,7 @@ def check_spanish_residue(base_dir):
     print(f"\n{Colors.BOLD}8. SPANISH RESIDUE CHECK{Colors.END}")
     ok = True
     spanish_patterns = [r"Paso \d", r"diagnóstico", r"lijado", r"sellado", r"acabado premium"]
-    for page in EXPECTED_PAGES:
+    for page in EXPECTED_PAGES + TOOL_PAGES:
         path = base_dir / page
         if not path.exists():
             continue
@@ -289,7 +293,7 @@ def check_motion_stack(base_dir):
     """Each page loads the pinned GSAP + Lenis stack, in the right order."""
     print(f"\n{Colors.BOLD}9. MOTION STACK (GSAP 3.15 + Lenis, in order){Colors.END}")
     ok = True
-    for page in EXPECTED_PAGES:
+    for page in EXPECTED_PAGES + TOOL_PAGES:
         path = base_dir / page
         if not path.exists():
             continue
@@ -313,7 +317,7 @@ def check_image_hygiene(base_dir):
     with a priority hero image preload it."""
     print(f"\n{Colors.BOLD}10. IMAGE HYGIENE (WebP + loading attrs){Colors.END}")
     ok = True
-    for page in EXPECTED_PAGES + LEGAL_PAGES:
+    for page in EXPECTED_PAGES + LEGAL_PAGES + TOOL_PAGES:
         path = base_dir / page
         if not path.exists():
             continue
@@ -734,7 +738,7 @@ def check_social_meta(base_dir):
     ok = True
     needed = ['property="og:title"', 'property="og:description"', 'property="og:image"',
               'property="og:url"', 'name="twitter:card"']
-    for page in EXPECTED_PAGES + LEGAL_PAGES:
+    for page in EXPECTED_PAGES + LEGAL_PAGES + TOOL_PAGES:
         path = base_dir / page
         if not path.exists():
             continue
@@ -805,7 +809,7 @@ def check_conversion_elements(base_dir):
     video URLs anywhere."""
     print(f"\n{Colors.BOLD}15. CONVERSION & PLACEHOLDER HYGIENE{Colors.END}")
     ok = True
-    for page in EXPECTED_PAGES + LEGAL_PAGES:
+    for page in EXPECTED_PAGES + LEGAL_PAGES + TOOL_PAGES:
         path = base_dir / page
         if not path.exists():
             continue
@@ -826,6 +830,102 @@ def check_conversion_elements(base_dir):
             ok = False
         else:
             p("PASS", f"{page}: pill + skip link + anchors clean")
+    return ok
+
+
+def check_estimate_experience(base_dir):
+    """estimate.html instant-estimate experience: wizard skeleton, script
+    order, engine/config globals, print stylesheet — and, once Phase 2
+    ships, the noindexed pro page."""
+    print(f"\n{Colors.BOLD}16. INSTANT ESTIMATE EXPERIENCE{Colors.END}")
+    ok = True
+
+    page = base_dir / "estimate.html"
+    if not page.exists():
+        p("FAIL", "estimate.html MISSING")
+        return False
+    content = page.read_text(encoding="utf-8", errors="ignore")
+
+    for token, label in [
+        ('id="estimateWizard"', "wizard root"),
+        ('id="estimateDocument"', "print document shell"),
+        ("form-consent-notice", "TCPA consent"),
+        ('id="estimateSuccessCard"', "success card"),
+        ('src="i18n/es/estimate.js"', "Spanish dictionary"),
+    ]:
+        if token in content:
+            p("PASS", f"estimate.html: {label} present")
+        else:
+            p("FAIL", f"estimate.html: {label} MISSING ({token})")
+            ok = False
+
+    # Estimator scripts load after motion.js and before the i18n dictionaries.
+    order_tokens = ['src="motion.js"', 'src="estimate-config.js"',
+                    'src="estimate-engine.js"', 'src="estimate.js"',
+                    'src="i18n/es/common.js"']
+    positions = [content.find(tok) for tok in order_tokens]
+    if any(pos == -1 for pos in positions):
+        missing = [order_tokens[i] for i, pos in enumerate(positions) if pos == -1]
+        p("FAIL", f"estimate.html: missing scripts {missing}")
+        ok = False
+    elif positions != sorted(positions):
+        p("FAIL", "estimate.html: estimator scripts out of order")
+        ok = False
+    else:
+        p("PASS", "estimate.html: estimator scripts present and ordered")
+
+    config = base_dir / "estimate-config.js"
+    if config.exists():
+        config_src = config.read_text(encoding="utf-8", errors="ignore")
+        if "window.ROLY_ESTIMATE_CONFIG" in config_src:
+            p("PASS", "estimate-config.js: rate-card global present")
+        else:
+            p("FAIL", "estimate-config.js: window.ROLY_ESTIMATE_CONFIG MISSING")
+            ok = False
+        if re.search(r"approvedByOwner:\s*true", config_src):
+            p("PASS", "estimate-config.js: rates approved by owner")
+        elif "approvedByOwner" in config_src:
+            p("WARN", "estimate-config.js: placeholder rates — pending Roly's approval")
+        else:
+            p("FAIL", "estimate-config.js: approvedByOwner flag MISSING")
+            ok = False
+    else:
+        p("FAIL", "estimate-config.js MISSING")
+        ok = False
+
+    engine = base_dir / "estimate-engine.js"
+    if engine.exists() and "window.RolyEstimateEngine" in engine.read_text(encoding="utf-8", errors="ignore"):
+        p("PASS", "estimate-engine.js: engine global present")
+    else:
+        p("FAIL", "estimate-engine.js missing or lacks window.RolyEstimateEngine")
+        ok = False
+
+    css = base_dir / "style.css"
+    css_src = css.read_text(encoding="utf-8", errors="ignore") if css.exists() else ""
+    if "@media print" in css_src and "#estimateDocument" in css_src:
+        p("PASS", "style.css: @media print + #estimateDocument styles present")
+    else:
+        p("FAIL", "style.css: print stylesheet for #estimateDocument MISSING")
+        ok = False
+
+    # Phase 2 hook — the pro page must stay noindexed and lead-form-free.
+    pro = base_dir / "pro-estimate.html"
+    if pro.exists():
+        pro_src = pro.read_text(encoding="utf-8", errors="ignore")
+        if "noindex" in pro_src and "ghlProgressiveForm" not in pro_src:
+            p("PASS", "pro-estimate.html: noindexed, no lead form")
+        else:
+            p("FAIL", "pro-estimate.html: must include noindex and exclude ghlProgressiveForm")
+            ok = False
+        ids = re.findall(r'\bid="([^"]+)"', pro_src)
+        dupes = {k: v for k, v in Counter(ids).items() if v > 1}
+        if dupes:
+            p("WARN", f"pro-estimate.html: Duplicate IDs: {dupes}")
+        else:
+            p("PASS", f"pro-estimate.html: All IDs unique ({len(ids)} IDs)")
+    else:
+        p("INFO", "pro-estimate.html not present yet (Phase 2)")
+
     return ok
 
 
@@ -857,6 +957,7 @@ def main():
     results.append(("Structured Data", check_structured_data(base_dir)))
     results.append(("Legal Pages", check_legal_pages(base_dir)))
     results.append(("Conversion Elements", check_conversion_elements(base_dir)))
+    results.append(("Instant Estimate", check_estimate_experience(base_dir)))
 
     print(f"\n{'='*60}")
     print(f"{Colors.BOLD}  SUMMARY{Colors.END}")

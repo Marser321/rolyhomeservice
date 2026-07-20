@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('roly-theme');
+        if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+        var l = localStorage.getItem('roly-lang');
+        if (l === 'es') document.documentElement.lang = 'es';
+      } catch (e) { document.documentElement.setAttribute('data-theme', 'light'); }
+    })();
+    </script>
+    <meta name="theme-color" content="#FBFAF7" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0B1526" media="(prefers-color-scheme: dark)">
+    <!-- Internal tool: not indexed, not linked from the public site. Protection
+         here is obscurity + noindex only — there is no backend or login. Roly's
+         custom rates and drafts live ONLY in this browser's localStorage; they
+         are never uploaded. E-signature, deposits and payments stay in GHL. -->
+    <meta name="robots" content="noindex, nofollow">
+    <title>Pro Estimate Builder — Roly Home Services (Internal)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script defer src="estimate-config.js"></script>
+    <script defer src="estimate-engine.js"></script>
+    <script defer src="pro-estimate.js"></script>
+    <script defer src="i18n/es/common.js"></script>
+    <script defer src="i18n/es/estimate.js"></script>
+    <script defer src="i18n/es/pro-estimate.js"></script>
+    <script defer src="i18n/i18n.js"></script>
+    <link rel="icon" type="image/png" href="assets/brand/favicon.png">
+    <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+</head>
+<body class="pro-body">
+    <a class="skip-link" href="#main-content" data-i18n="common.skip">Skip to main content</a>
+
+    <header class="pro-header">
+        <div class="container pro-header-inner">
+            <a href="index.html" class="logo-wrapper">
+                <span class="logo-mark" aria-hidden="true"><img src="assets/brand/logo-roly-mark.webp" alt="Roly Home Services" class="brand-logo-img" loading="lazy" decoding="async"></span>
+                <div>
+                    <h1 class="logo-text">Roly<span> Home Services</span></h1>
+                    <p class="logo-slogan" data-i18n="pro.header.label">Pro Estimate Builder · Internal</p>
+                </div>
+            </a>
+            <div class="header-actions">
+                <button type="button" class="header-toggle lang-toggle" aria-pressed="false" aria-label="Switch to Spanish" data-i18n-attr="aria-label:common.toggle.lang">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-width="2"/><path stroke-width="2" d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9s1.3-6.4 3.8-9z"/></svg>
+                    <span class="lang-toggle-label">ES</span>
+                </button>
+                <button type="button" class="header-toggle theme-toggle" aria-pressed="false" aria-label="Toggle dark mode" data-i18n-attr="aria-label:common.toggle.theme">
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke-width="2"/><path stroke-width="2" stroke-linecap="round" d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4"/></svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path stroke-width="2" stroke-linejoin="round" d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content" class="pro-main">
+        <div class="container">
+            <div id="proEstimateApp" class="pro-app">
+
+                <!-- Toolbar -->
+                <div class="pro-toolbar">
+                    <div class="pro-toolbar-left">
+                        <span class="pro-est-number" id="proEstNumber">EST-—</span>
+                        <span class="est-note-pill" id="proRatesFlag" hidden data-i18n="pro.rates.customFlag">Custom rates active</span>
+                    </div>
+                    <div class="pro-toolbar-actions">
+                        <button type="button" class="btn btn-outline btn-sm" id="proNewBtn" data-i18n="pro.action.new">New</button>
+                        <button type="button" class="btn btn-outline btn-sm" id="proSaveDraftBtn" data-i18n="pro.action.save">Save Draft</button>
+                        <button type="button" class="btn btn-secondary btn-sm" id="proLogCrmBtn" data-i18n="pro.action.logCrm">Log to CRM</button>
+                        <button type="button" class="btn btn-primary btn-sm" id="proPrintBtn" data-i18n="pro.action.print">Print / PDF</button>
+                    </div>
+                </div>
+
+                <div class="pro-grid">
+                    <!-- LEFT COLUMN: inputs -->
+                    <div class="pro-col-inputs">
+
+                        <!-- Client info -->
+                        <section class="pro-card">
+                            <h2 class="pro-card-title" data-i18n="pro.client.title">Client &amp; project</h2>
+                            <div class="grid-2">
+                                <div class="form-group">
+                                    <label class="form-label" for="proClientName" data-i18n="pro.client.name">Client name</label>
+                                    <input class="form-control" type="text" id="proClientName" autocomplete="off">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="proClientPhone" data-i18n="pro.client.phone">Phone</label>
+                                    <input class="form-control" type="tel" id="proClientPhone" autocomplete="off">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="proClientAddress" data-i18n="pro.client.address">Property address</label>
+                                <input class="form-control" type="text" id="proClientAddress" autocomplete="off">
+                            </div>
+                            <div class="grid-2">
+                                <div class="form-group">
+                                    <label class="form-label" for="proClientEmail" data-i18n="pro.client.email">Email</label>
+                                    <input class="form-control" type="email" id="proClientEmail" autocomplete="off">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="proPreparedBy" data-i18n="pro.client.preparedBy">Prepared by</label>
+                                    <input class="form-control" type="text" id="proPreparedBy" value="Roly" autocomplete="off">
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Scope -->
+                        <section class="pro-card">
+                            <h2 class="pro-card-title" data-i18n="pro.scope.title">Scope</h2>
+                            <p class="est-scope-copy" data-i18n="pro.scope.services">Services in this estimate</p>
+                            <div class="est-chip-row" id="proServiceChips">
+                                <button type="button" class="est-chip" data-pro-service="interior" data-i18n="estimate.s1.interior.title">Interior Rooms</button>
+                                <button type="button" class="est-chip" data-pro-service="exterior" data-i18n="estimate.s1.exterior.title">Exterior &amp; Siding</button>
+                                <button type="button" class="est-chip" data-pro-service="cabinets" data-i18n="estimate.s1.cabinets.title">Cabinets</button>
+                            </div>
+
+                            <div class="pro-scope-block" data-pro-scope="interior" hidden>
+                                <h3 class="pro-sub-title" data-i18n="pro.scope.interior">Interior rooms</h3>
+                                <div class="est-chip-row" id="proRoomChips">
+                                    <button type="button" class="est-chip" data-pro-add-room="bedroom" data-i18n="est.room.bedroom">Bedroom</button>
+                                    <button type="button" class="est-chip" data-pro-add-room="primary" data-i18n="est.room.primary">Primary Suite</button>
+                                    <button type="button" class="est-chip" data-pro-add-room="living" data-i18n="est.room.living">Living Room</button>
+                                    <button type="button" class="est-chip" data-pro-add-room="dining" data-i18n="est.room.dining">Dining Room</button>
+                                    <button type="button" class="est-chip" data-pro-add-room="kitchen" data-i18n="est.room.kitchen">Kitchen</button>
+                                    <button type="button" class="est-chip" data-pro-add-room="bathroom" data-i18n="est.room.bathroom">Bathroom</button>
+                                    <button type="button" class="est-chip" data-pro-add-room="office" data-i18n="est.room.office">Office</button>
+                                    <button type="button" class="est-chip" data-pro-add-room="hallway" data-i18n="est.room.hallway">Hallway</button>
+                                    <button type="button" class="est-chip" data-pro-add-room="stairwell" data-i18n="est.room.stairwell">Stairwell</button>
+                                </div>
+                                <div class="pro-room-rows" id="proRoomRows"></div>
+                                <div class="form-group pro-inline-field">
+                                    <label class="form-label" for="proIntCondition" data-i18n="pro.scope.intCondition">Interior condition</label>
+                                    <select class="form-control" id="proIntCondition">
+                                        <option value="clean" data-i18n="estimate.s3.int.clean">Mostly clean / color change</option>
+                                        <option value="average" selected data-i18n="estimate.s3.int.average">Normal wear &amp; scuffs</option>
+                                        <option value="repairs" data-i18n="estimate.s3.int.repairs">Visible repairs needed</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="pro-scope-block" data-pro-scope="exterior" hidden>
+                                <h3 class="pro-sub-title" data-i18n="pro.scope.exterior">Exterior</h3>
+                                <div class="grid-2">
+                                    <div class="form-group">
+                                        <label class="form-label" for="proExtSqft" data-i18n="pro.scope.measuredSiding">Measured siding sq ft (optional)</label>
+                                        <input class="form-control" type="text" id="proExtSqft" inputmode="numeric" placeholder="e.g. 2300">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="proExtStories" data-i18n="estimate.s2.ext.stories">Stories</label>
+                                        <select class="form-control" id="proExtStories">
+                                            <option value="one" data-i18n="estimate.s2.ext.one">1 story</option>
+                                            <option value="two" selected data-i18n="estimate.s2.ext.two">2 stories</option>
+                                            <option value="three" data-i18n="estimate.s2.ext.three">3+ stories</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <p class="pro-hint" data-i18n="pro.scope.sidingFallback">If measured sq ft is blank, the size preset below is used.</p>
+                                <div class="grid-2">
+                                    <div class="form-group">
+                                        <label class="form-label" for="proExtSize" data-i18n="estimate.s2.ext.size">Home size preset</label>
+                                        <select class="form-control" id="proExtSize">
+                                            <option value="small" data-i18n="estimate.s2.ext.small">Under 1,500 sq ft</option>
+                                            <option value="medium" selected data-i18n="estimate.s2.ext.medium">1,500–2,400 sq ft</option>
+                                            <option value="large" data-i18n="estimate.s2.ext.large">2,400–3,200 sq ft</option>
+                                            <option value="estate" data-i18n="estimate.s2.ext.estate">3,200+ sq ft</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="proExtSiding" data-i18n="estimate.s2.ext.siding">Siding type</label>
+                                        <select class="form-control" id="proExtSiding">
+                                            <option value="vinyl" selected data-i18n="estimate.s2.ext.vinyl">Vinyl</option>
+                                            <option value="fiberCement" data-i18n="estimate.s2.ext.fiber">Fiber cement (Hardie)</option>
+                                            <option value="wood" data-i18n="estimate.s2.ext.wood">Wood</option>
+                                            <option value="brick" data-i18n="estimate.s2.ext.brick">Brick</option>
+                                            <option value="stucco" data-i18n="estimate.s2.ext.stucco">Stucco</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group pro-inline-field">
+                                    <label class="form-label" for="proExtCondition" data-i18n="pro.scope.extCondition">Exterior condition</label>
+                                    <select class="form-control" id="proExtCondition">
+                                        <option value="clean" data-i18n="estimate.s3.ext.clean">Mostly clean</option>
+                                        <option value="weathered" selected data-i18n="estimate.s3.ext.weathered">Weathered paint</option>
+                                        <option value="peeling" data-i18n="estimate.s3.ext.peeling">Peeling / heavy prep</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="pro-scope-block" data-pro-scope="cabinets" hidden>
+                                <h3 class="pro-sub-title" data-i18n="pro.scope.cabinets">Cabinets</h3>
+                                <div class="grid-2">
+                                    <div class="form-group">
+                                        <label class="form-label" for="proCabDoors" data-i18n="estimate.s2.cab.doors">Cabinet doors</label>
+                                        <input class="form-control" type="number" id="proCabDoors" min="0" max="80" value="20" inputmode="numeric">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="proCabDrawers" data-i18n="estimate.s2.cab.drawers">Drawer fronts</label>
+                                        <input class="form-control" type="number" id="proCabDrawers" min="0" max="40" value="8" inputmode="numeric">
+                                    </div>
+                                </div>
+                                <div class="form-group pro-inline-field">
+                                    <label class="form-label" for="proCabCondition" data-i18n="pro.scope.cabCondition">Cabinet condition</label>
+                                    <select class="form-control" id="proCabCondition">
+                                        <option value="clean" data-i18n="estimate.s3.cab.clean">Clean, ready to prep</option>
+                                        <option value="worn" selected data-i18n="estimate.s3.cab.worn">Worn finish</option>
+                                        <option value="heavy" data-i18n="estimate.s3.cab.heavy">Heavy wear or grain</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <p class="est-scope-copy" data-i18n="pro.scope.addons">Add-ons</p>
+                            <div class="estimate-check-row">
+                                <label><input type="checkbox" data-pro-addon="drywallRepair"> <span data-i18n="est.addon.drywall">Drywall &amp; surface repairs</span></label>
+                                <label><input type="checkbox" data-pro-addon="pressureWashing"> <span data-i18n="est.addon.pressure">Pressure washing</span></label>
+                                <label><input type="checkbox" data-pro-addon="deckFence"> <span data-i18n="est.addon.deck">Deck or fence staining</span></label>
+                            </div>
+                        </section>
+
+                        <!-- Editable rates -->
+                        <section class="pro-card">
+                            <details class="pro-rates-details">
+                                <summary><span data-i18n="pro.rates.title">Rate card (your pricing)</span></summary>
+                                <p class="pro-hint" data-i18n="pro.rates.help">Overrides are saved to this browser only and applied on top of the defaults. Blank an override to fall back to the default.</p>
+                                <div class="pro-rates-grid" id="proRatesGrid"></div>
+                                <div class="pro-rates-actions">
+                                    <button type="button" class="btn btn-primary btn-sm" id="proRatesSaveBtn" data-i18n="pro.rates.saveBtn">Save rates</button>
+                                    <button type="button" class="btn btn-outline btn-sm" id="proRatesResetBtn" data-i18n="pro.rates.resetBtn">Reset to defaults</button>
+                                    <button type="button" class="btn btn-outline btn-sm" id="proRatesExportBtn" data-i18n="pro.rates.exportBtn">Export JSON</button>
+                                    <button type="button" class="btn btn-outline btn-sm" id="proRatesImportBtn" data-i18n="pro.rates.importBtn">Import JSON</button>
+                                </div>
+                                <textarea class="form-control pro-rates-json" id="proRatesJson" rows="4" hidden></textarea>
+                            </details>
+                        </section>
+
+                        <!-- Drafts -->
+                        <section class="pro-card">
+                            <details class="pro-drafts-details">
+                                <summary><span data-i18n="pro.drafts.title">Saved drafts</span> <span class="pro-draft-count" id="proDraftCount"></span></summary>
+                                <div class="pro-drafts-list" id="proDraftsList"></div>
+                            </details>
+                        </section>
+                    </div>
+
+                    <!-- RIGHT COLUMN: results -->
+                    <div class="pro-col-results">
+                        <section class="pro-card pro-results-card">
+                            <h2 class="pro-card-title" data-i18n="pro.results.title">Live estimate</h2>
+                            <div class="est-tier-cards" id="proTierCards" aria-live="polite"></div>
+                            <div class="est-line-items-wrap">
+                                <table class="est-line-items" id="proLineItems"></table>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+
+                <div class="pro-toast" id="proToast" role="status" hidden></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Print-only estimate document (same shell + @media print as the public page) -->
+    <section id="estimateDocument" class="print-only" aria-hidden="true"></section>
+
+</body>
+</html>
