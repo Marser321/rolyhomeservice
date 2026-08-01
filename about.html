@@ -355,10 +355,20 @@
                 </div>
 
                 <!-- Form Action Buttons -->
-                <!-- TCPA / A2P 10DLC Consent -->
+                <!-- TCPA / A2P 10DLC express written consent — unchecked by default, never required -->
+                <div class="form-consent-optin">
+                    <label class="consent-check">
+                        <input type="checkbox" id="consentTransactional" name="consentTransactional">
+                        <span data-i18n="common.form.optin.transactional">I agree to receive non-marketing text messages from Roly Home Services about appointment confirmations, scheduling updates, service reminders, estimates, project updates, and support for my request, at the number provided. Message frequency varies. Message &amp; data rates may apply. Reply HELP for help, STOP to opt out.</span>
+                    </label>
+                    <label class="consent-check">
+                        <input type="checkbox" id="consentMarketing" name="consentMarketing">
+                        <span data-i18n="common.form.optin.marketing">I agree to receive recurring marketing and promotional text messages from Roly Home Services, including offers, discounts, and seasonal promotions, at the number provided. Message frequency varies. Message &amp; data rates may apply. Reply HELP for help, STOP to opt out. Consent is not a condition of purchase.</span>
+                    </label>
+                </div>
                 <div class="form-consent-notice" style="margin-top: 12px; padding: 10px 14px; background: var(--tint-navy-soft); border-radius: 8px; border: 1px solid var(--tint-navy-border);">
                     <p style="font-size: 0.72rem; color: var(--text-secondary); line-height: 1.55; margin: 0;" data-i18n-html="common.form.consent">
-                        By submitting this form, you agree to receive SMS messages, phone calls, and emails from Roly Home Services at the number and email provided. Message &amp; data rates may apply. Reply <strong>STOP</strong> to opt out at any time. Reply <strong>HELP</strong> for assistance. Consent is not a condition of purchase. View our <a href="privacy.html" style="color: var(--color-orange); text-decoration: underline;">Privacy Policy</a> &amp; <a href="terms.html" style="color: var(--color-orange); text-decoration: underline;">Terms of Service</a>.
+                        By submitting this form, you agree to receive SMS messages, phone calls, and emails from Roly Home Services at the number and email provided. Message &amp; data rates may apply. Reply <strong>STOP</strong> to opt out at any time. Reply <strong>HELP</strong> for assistance. Consent is not a condition of purchase. View our <a href="https://rolyhomeservices.net/policy" target="_top" rel="noopener" style="color: var(--color-orange); text-decoration: underline;">Privacy Policy</a> &amp; <a href="https://rolyhomeservices.net/terms" target="_top" rel="noopener" style="color: var(--color-orange); text-decoration: underline;">Terms of Service</a>.
                     </p>
                 </div>
 
@@ -450,11 +460,15 @@
                 </div>
             </div>
 
+            <div class="footer-sms-disclosure">
+                <p data-i18n-html="common.footer.sms"><strong>SMS / text messaging:</strong> Roly Home Services sends estimate, appointment, and service text messages to customers who opt in on this website or by request. Message frequency varies. Message &amp; data rates may apply. Reply <strong>STOP</strong> to opt out at any time; reply <strong>HELP</strong> for help. Consent is not a condition of purchase. Mobile information and SMS opt-in data are never sold, rented, or shared with third parties or affiliates for their own marketing or promotional purposes. See our <a href="https://rolyhomeservices.net/policy" target="_top" rel="noopener">Privacy Policy</a> and <a href="https://rolyhomeservices.net/terms" target="_top" rel="noopener">Terms of Service</a>, or <a href="https://rolyhomeservices.net/contact" target="_top" rel="noopener">contact us</a>.</p>
+            </div>
             <div class="footer-bottom">
                 <p data-i18n="common.footer.copyright">&copy; 2026 Roly Home Services. All rights reserved. Your Property Best Friend.</p>
                 <div style="display: flex; gap: 16px; font-size: 0.8rem;">
-                    <a href="privacy.html" data-i18n="common.footer.privacy">Privacy Policy</a>
-                    <a href="terms.html" data-i18n="common.footer.terms">Terms of Service</a>
+                    <a href="https://rolyhomeservices.net/contact" target="_top" rel="noopener" data-i18n="common.footer.contact">Contact</a>
+                    <a href="https://rolyhomeservices.net/policy" target="_top" rel="noopener" data-i18n="common.footer.privacy">Privacy Policy</a>
+                    <a href="https://rolyhomeservices.net/terms" target="_top" rel="noopener" data-i18n="common.footer.terms">Terms of Service</a>
                 </div>
             </div>
         </div>

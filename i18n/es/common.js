@@ -80,7 +80,9 @@ Object.assign(window.__I18N, {
     "common.form.desc.ph": "ej. Pintura de paredes en 2 habitaciones, reparaciones menores de drywall.",
 
     /* Consent + buttons + success */
-    "common.form.consent": "Al enviar este formulario, aceptas recibir mensajes SMS, llamadas telefónicas y correos de Roly Home Services al número y correo proporcionados. Pueden aplicar tarifas de mensajes y datos. Responde <strong>STOP</strong> para darte de baja en cualquier momento. Responde <strong>HELP</strong> para recibir ayuda. El consentimiento no es condición de compra. Consulta nuestra <a href=\"privacy.html\" style=\"color: var(--color-orange); text-decoration: underline;\">Política de Privacidad</a> y los <a href=\"terms.html\" style=\"color: var(--color-orange); text-decoration: underline;\">Términos de Servicio</a>.",
+    "common.form.consent": "Al enviar este formulario, aceptas recibir mensajes SMS, llamadas telefónicas y correos de Roly Home Services al número y correo proporcionados. Pueden aplicar tarifas de mensajes y datos. Responde <strong>STOP</strong> para darte de baja en cualquier momento. Responde <strong>HELP</strong> para recibir ayuda. El consentimiento no es condición de compra. Consulta nuestra <a href=\"https://rolyhomeservices.net/policy\" target=\"_top\" rel=\"noopener\" style=\"color: var(--color-orange); text-decoration: underline;\">Política de Privacidad</a> y los <a href=\"https://rolyhomeservices.net/terms\" target=\"_top\" rel=\"noopener\" style=\"color: var(--color-orange); text-decoration: underline;\">Términos de Servicio</a>.",
+    "common.form.optin.transactional": "Acepto recibir mensajes de texto no promocionales de Roly Home Services sobre confirmaciones de citas, cambios de agenda, recordatorios de servicio, cotizaciones, actualizaciones del proyecto y soporte relacionado con mi solicitud, al número proporcionado. La frecuencia de los mensajes puede variar. Pueden aplicar tarifas de mensajes y datos. Responde HELP para recibir ayuda y STOP para darte de baja.",
+    "common.form.optin.marketing": "Acepto recibir mensajes de texto promocionales recurrentes de Roly Home Services, incluidas ofertas, descuentos y promociones de temporada, al número proporcionado. La frecuencia de los mensajes puede variar. Pueden aplicar tarifas de mensajes y datos. Responde HELP para recibir ayuda y STOP para darte de baja. El consentimiento no es condición de compra.",
     "common.form.back": "Atrás",
     "common.form.next": "Siguiente Paso",
     "common.form.success.title": "¡Solicitud de Cotización Recibida!",
@@ -105,8 +107,10 @@ Object.assign(window.__I18N, {
     "common.footer.touch.anytime": "Llama o envía un texto cuando quieras",
     "common.footer.touch.area": "Tucker, Atlanta y alrededores",
     "common.footer.copyright": "© 2026 Roly Home Services. Todos los derechos reservados. El Mejor Amigo de Tu Propiedad.",
+    "common.footer.contact": "Contacto",
     "common.footer.privacy": "Política de Privacidad",
     "common.footer.terms": "Términos de Servicio",
+    "common.footer.sms": "<strong>Mensajes SMS / de texto:</strong> Roly Home Services envía mensajes de texto sobre cotizaciones, citas y servicios a los clientes que dan su consentimiento en este sitio web o al solicitarlo. La frecuencia de los mensajes puede variar. Pueden aplicar tarifas de mensajes y datos. Responde <strong>STOP</strong> para darte de baja en cualquier momento; responde <strong>HELP</strong> para recibir ayuda. El consentimiento no es condición de compra. La información móvil y los datos de consentimiento SMS nunca se venden, alquilan ni comparten con terceros o afiliados para sus propios fines de marketing o promoción. Consulta nuestra <a href=\"https://rolyhomeservices.net/policy\" target=\"_top\" rel=\"noopener\">Política de Privacidad</a> y los <a href=\"https://rolyhomeservices.net/terms\" target=\"_top\" rel=\"noopener\">Términos de Servicio</a>, o <a href=\"https://rolyhomeservices.net/contact\" target=\"_top\" rel=\"noopener\">contáctanos</a>.",
 
     /* Mobile call pill */
     "common.callPill.aria": "Llama o envía un texto a Roly Home Services al 770-769-0008",

@@ -2102,6 +2102,81 @@ html[data-theme="dark"] .theme-toggle .icon-sun {
     font-size: 0.8rem;
 }
 
+/* --------------------------------------------------------------------------
+   A2P 10DLC / TCPA — the carrier-registered legal links and the SMS program
+   disclosure must be visible on every page without submitting anything.
+   Links carry target="_top": rolyhomeservices.net embeds this site in an
+   iframe, so they must break out of it to reach the registered URLs.
+   -------------------------------------------------------------------------- */
+.footer-legal-row {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 0.8rem;
+    margin-bottom: 14px;
+}
+
+.footer-sms-disclosure {
+    margin: 8px 0 20px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.footer-sms-disclosure p {
+    font-size: 0.72rem;
+    line-height: 1.65;
+    color: rgba(255,255,255,0.55);
+    max-width: 900px;
+    margin: 0;
+}
+
+.footer-sms-disclosure strong {
+    color: rgba(255,255,255,0.75);
+}
+
+.footer-sms-disclosure a,
+.footer-legal-row a {
+    color: var(--color-orange);
+    text-decoration: underline;
+}
+
+.nf-legal {
+    margin-top: 32px;
+}
+
+.nf-legal a {
+    color: var(--text-secondary);
+}
+
+/* Express-consent checkboxes on the lead form. Unchecked by default and
+   never required — consent is not a condition of purchase. */
+.form-consent-optin {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.consent-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.72rem;
+    line-height: 1.55;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.consent-check input[type="checkbox"] {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    margin-top: 2px;
+    accent-color: var(--color-orange);
+    cursor: pointer;
+}
+
 @media (max-width: 992px) {
     .footer-top {
         grid-template-columns: 1fr 1fr;

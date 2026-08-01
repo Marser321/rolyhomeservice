@@ -205,7 +205,31 @@ document.addEventListener('DOMContentLoaded', () => {
             addOns: [],
             estimateRangeLow: null,
             estimateRangeHigh: null,
-            estimateConfidence: 'planning'
+            estimateConfidence: 'planning',
+            /* A2P 10DLC proof of consent — the checkbox states plus the exact
+               wording shown, captured so the opt-in can be evidenced later. */
+            smsConsentTransactional: false,
+            smsConsentMarketing: false,
+            smsConsentText: '',
+            smsConsentAt: ''
+        };
+
+        /* Reads the express-consent checkboxes and records what the visitor
+           actually saw. Absent checkboxes (older page markup) mean no consent. */
+        const captureSmsConsent = () => {
+            const transactional = document.getElementById('consentTransactional');
+            const marketing = document.getElementById('consentMarketing');
+            leadData.smsConsentTransactional = !!(transactional && transactional.checked);
+            leadData.smsConsentMarketing = !!(marketing && marketing.checked);
+
+            const shown = [];
+            [transactional, marketing].forEach(box => {
+                if (!box || !box.checked) return;
+                const label = box.closest('.consent-check');
+                if (label) shown.push(label.textContent.trim().replace(/\s+/g, ' '));
+            });
+            leadData.smsConsentText = shown.join(' | ');
+            leadData.smsConsentAt = shown.length ? new Date().toISOString() : '';
         };
 
         const applyFieldMetadata = () => {
@@ -707,6 +731,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 leadData.email = email.value.trim();
                 leadData.projectDescription = document.getElementById('projectDesc').value.trim();
                 leadData.preferredTime = document.getElementById('preferredSchedule').value;
+                captureSmsConsent();
                 const estimate = calculateGuidedEstimate();
                 leadData.scopeInputs = estimate.scope;
                 leadData.addOns = estimate.addOns;
@@ -753,6 +778,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
             leadData.colorPalette = selectedPalette;
             if (selectedPalette) ghlTags.push('Color-Lab-Palette');
+
+            // A2P 10DLC: tag the consent state so GHL only messages opted-in
+            // contacts, and marketing sends stay separate from service sends.
+            captureSmsConsent();
+            if (leadData.smsConsentTransactional) ghlTags.push('SMS-Consent-Transactional');
+            if (leadData.smsConsentMarketing) ghlTags.push('SMS-Consent-Marketing');
+            if (!leadData.smsConsentTransactional && !leadData.smsConsentMarketing) ghlTags.push('SMS-No-Consent');
 
             const payload = {
                 ...leadData,
