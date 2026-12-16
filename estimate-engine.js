@@ -341,7 +341,7 @@
     // ---- totals ----------------------------------------------------------------
     // computeTierTotals(state, config) -> {
     //   engineVersion, estimateStateNormalized, measurements,
-    //   tiers: [ { id, warrantyYears, badge, laborHours, paintGallons,
+    //   tiers: [ { id, badge, laborHours, paintGallons,
     //              subtotal, low, high, days: [min, max], lineItems } ],
     //   flags: { empty, hitMinimum, cappedInputs, outOfArea } }
     const computeTierTotals = (state, config) => {
@@ -387,7 +387,6 @@
                 taglineKey: tier.taglineKey, taglineFallback: tier.taglineFallback,
                 paintLineKey: tier.paintLineKey, paintLineFallback: tier.paintLineFallback,
                 inclusionKeys: tier.inclusionKeys,
-                warrantyYears: tier.warrantyYears,
                 badge: tier.badge,
                 laborHours: laborHours,
                 paintGallons: Math.ceil(gallons * tier.materialsFactor),

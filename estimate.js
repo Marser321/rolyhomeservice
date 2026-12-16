@@ -45,7 +45,6 @@ document.addEventListener('DOMContentLoaded', () => {
         'est.inc.twoCoats': 'Two full coats, sprayed or rolled to spec',
         'est.inc.superpaint': 'Sherwin-Williams SuperPaint',
         'est.inc.cleanup': 'Daily tidy-up & final walkthrough',
-        'est.inc.warranty2': '2-year workmanship warranty',
         'est.inc.everythingEssential': 'Everything in Essential, plus:',
         'est.inc.fullSand': 'Full surface sanding for a smoother finish',
         'est.inc.caulkPass': 'Dedicated caulk & patch round on every wall',
@@ -58,7 +57,6 @@ document.addEventListener('DOMContentLoaded', () => {
         'est.inc.drywallIncluded': 'Minor drywall repairs included (up to 2 hrs)',
         'est.inc.emerald': 'Sherwin-Williams Emerald — top-line durability',
         'est.inc.washIncluded': 'Exterior pressure wash included',
-        'est.inc.warranty3': 'Extended 3-year workmanship warranty',
         'est.inc.checkin': 'One-year courtesy check-in visit'
     };
     const UNITS = {
@@ -266,8 +264,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     '<li>' + escapeHtml(t(key, INCLUSIONS[key] || key)) + '</li>').join('');
                 const days = t('est.card.days', 'about {min}–{max} days on site')
                     .replace('{min}', tier.days[0]).replace('{max}', tier.days[1]);
-                const warranty = t('est.card.warranty', '{years}-year workmanship warranty')
-                    .replace('{years}', tier.warrantyYears);
                 return (
                     '<article class="est-tier-card' + (isSelected ? ' selected' : '') + (tier.badge ? ' est-tier-featured' : '') + '" data-est-tier="' + tier.id + '" tabindex="0" role="radio" aria-checked="' + isSelected + '">' +
                         (tier.badge ? '<span class="est-tier-ribbon">' + escapeHtml(t('est.badge.mostPopular', 'Most popular')) + '</span>' : '') +
@@ -275,7 +271,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         '<p class="est-tier-tagline">' + escapeHtml(t(tier.taglineKey, tier.taglineFallback)) + '</p>' +
                         '<p class="est-tier-price">' + money(tier.low) + ' – ' + money(tier.high) + '</p>' +
                         '<p class="est-tier-meta">' + escapeHtml(days) + '</p>' +
-                        '<p class="est-tier-meta est-tier-paint">' + escapeHtml(t(tier.paintLineKey, tier.paintLineFallback)) + ' · ' + escapeHtml(warranty) + '</p>' +
+                        '<p class="est-tier-meta est-tier-paint">' + escapeHtml(t(tier.paintLineKey, tier.paintLineFallback)) + '</p>' +
                         '<ul class="est-tier-list">' + bullets + '</ul>' +
                         '<button type="button" class="btn btn-sm ' + (isSelected ? 'btn-primary' : 'btn-outline') + ' est-tier-select" data-est-tier-select="' + tier.id + '">' +
                             escapeHtml(isSelected ? t('est.card.selected', 'Selected ✓') : t('est.card.select', 'Select')) +
@@ -695,8 +691,7 @@ document.addEventListener('DOMContentLoaded', () => {
             return '<td class="' + (isSel ? 'est-doc-tier-selected' : '') + '">' +
                 '<strong>' + escapeHtml(t(entry.nameKey, entry.nameFallback)) + (isSel ? ' ✓' : '') + '</strong><br>' +
                 money(entry.low) + ' – ' + money(entry.high) + '<br>' +
-                '<small>' + escapeHtml(t(entry.paintLineKey, entry.paintLineFallback)) + '</small><br>' +
-                '<small>' + escapeHtml(t('est.card.warranty', '{years}-year workmanship warranty').replace('{years}', entry.warrantyYears)) + '</small>' +
+                '<small>' + escapeHtml(t(entry.paintLineKey, entry.paintLineFallback)) + '</small>' +
             '</td>';
         }).join('');
 
@@ -742,7 +737,7 @@ document.addEventListener('DOMContentLoaded', () => {
             '<div class="est-doc-disclaimer">' +
                 '<p><strong>' + escapeHtml(t('estimate.s4.pill', 'Approximate')) + '.</strong> ' + escapeHtml(t('est.doc.disc1', 'This is a non-binding planning estimate based on typical Tucker & Atlanta homes, produced with the details you provided online. It is useful for budgeting and comparing scope levels — it is not a final quote.')) + '</p>' +
                 '<p>' + escapeHtml(t('est.doc.disc2', 'Your exact price is confirmed after a free on-site review of surfaces, access, repairs, colors, and schedule. You approve the final number before any work starts.')) + '</p>' +
-                '<p>' + escapeHtml(t('est.doc.disc3', 'Fully insured ($2M liability) · EPA Lead-Safe certified · Workmanship warranty on every job.')) + '</p>' +
+                '<p>' + escapeHtml(t('est.doc.disc3', 'Fully insured ($2M liability) · EPA Lead-Safe certified.')) + '</p>' +
             '</div>' +
             '<p class="est-doc-footer">Roly Home Services · ' + escapeHtml(t('common.logo.slogan', 'Your Property Best Friend')) + ' · 770-769-0008 · rolyhomeservices@gmail.com</p>';
     };

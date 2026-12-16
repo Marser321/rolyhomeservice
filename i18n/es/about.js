@@ -23,7 +23,7 @@ Object.assign(window.__I18N, {
   "about.values.item3.title": "✓ Respeto Inquebrantable",
   "about.values.item3.desc": "Pisos totalmente protegidos, cero desorden y un trato cuidadoso de tu hogar.",
   "about.values.item4.title": "✓ Confiabilidad Local",
-  "about.values.item4.desc": "Llegadas puntuales, avance constante y 2 años de garantía en todos los trabajos.",
+  "about.values.item4.desc": "Llegadas puntuales y avance constante en cada trabajo.",
 
   "about.how.label": "Cómo Trabajamos",
   "about.how.title": "Un Equipo Local Organizado",

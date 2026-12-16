@@ -12,7 +12,7 @@ Object.assign(window.__I18N, {
     "estimate.hero.sub": "Responde unos toques sobre tus ambientes, exterior o gabinetes. Compara tres niveles de acabado con partidas reales — sin llamadas, sin esperas, sin compromiso.",
     "estimate.hero.cta": "Comenzar Mi Estimado",
     "estimate.hero.chip1": "Totalmente Asegurados",
-    "estimate.hero.chip2": "Garantía de 2 Años",
+    "estimate.hero.chip2": "EPA Lead-Safe",
     "estimate.hero.chip3": "Sin Compromiso",
 
     /* ---- Wizard section ---- */
@@ -92,7 +92,7 @@ Object.assign(window.__I18N, {
     "estimate.s4.breakdown": "Mira qué hay detrás de este número",
     "estimate.s4.changes.title": "¿Qué podría cambiar el precio?",
     "estimate.s4.changes.body": "Tu precio en sitio puede subir o bajar cuando Roly vea el espacio. Las razones más comunes: daños ocultos de drywall o humedad que aparecen al enmascarar, cambios de color oscuro a claro que piden manos extra, áreas altas o difíciles de alcanzar, requisitos de color de la HOA, ambientes ocupados que necesitan protección extra y coordinación con otros gremios. Siempre apruebas el número exacto antes de comenzar cualquier trabajo.",
-    "estimate.s4.trust": "Totalmente asegurados · Garantía de mano de obra de 2 años en cada trabajo · Preparación cuidadosa, sitios limpios · Sirviendo Tucker y Metro Atlanta",
+    "estimate.s4.trust": "Totalmente asegurados · Certificados EPA Lead-Safe · Preparación cuidadosa, sitios limpios · Sirviendo Tucker y Metro Atlanta",
 
     /* ---- Step 5 ---- */
     "estimate.s5.title": "¿A dónde te enviamos tu estimado?",
@@ -163,7 +163,6 @@ Object.assign(window.__I18N, {
     "est.results.capped": "Proyecto grande — rangos de este tamaño realmente necesitan una visita.",
     "est.badge.mostPopular": "El más elegido",
     "est.card.days": "aprox. {min}–{max} días en sitio",
-    "est.card.warranty": "Garantía de mano de obra de {years} años",
     "est.card.selected": "Seleccionado ✓",
     "est.card.select": "Elegir",
     "est.sticky.label": "Rango de planificación",
@@ -176,7 +175,7 @@ Object.assign(window.__I18N, {
     "est.tier.signature.tagline": "El más elegido — preparación más profunda, acabado lavable",
     "est.tier.signature.paint": "Sherwin-Williams Duration",
     "est.tier.premium.name": "Premium Shield",
-    "est.tier.premium.tagline": "Máxima preparación, pintura de primera línea, protección más larga",
+    "est.tier.premium.tagline": "Máxima preparación, pintura de primera línea, acabado más duradero",
     "est.tier.premium.paint": "Sherwin-Williams Emerald",
 
     /* Tier inclusions */
@@ -185,7 +184,6 @@ Object.assign(window.__I18N, {
     "est.inc.twoCoats": "Dos manos completas, en spray o rodillo según la especificación",
     "est.inc.superpaint": "Sherwin-Williams SuperPaint",
     "est.inc.cleanup": "Orden diario y recorrido final contigo",
-    "est.inc.warranty2": "Garantía de mano de obra de 2 años",
     "est.inc.everythingEssential": "Todo lo de Essential, más:",
     "est.inc.fullSand": "Lijado completo para un acabado más liso",
     "est.inc.caulkPass": "Ronda dedicada de sellado y parchado en cada pared",
@@ -198,7 +196,6 @@ Object.assign(window.__I18N, {
     "est.inc.drywallIncluded": "Reparaciones menores de drywall incluidas (hasta 2 hrs)",
     "est.inc.emerald": "Sherwin-Williams Emerald — durabilidad de primera línea",
     "est.inc.washIncluded": "Lavado a presión exterior incluido",
-    "est.inc.warranty3": "Garantía extendida de mano de obra de 3 años",
     "est.inc.checkin": "Visita de cortesía al año",
 
     /* Line items */
@@ -244,5 +241,5 @@ Object.assign(window.__I18N, {
     "est.doc.included": "Qué incluye tu paquete seleccionado",
     "est.doc.disc1": "Este es un estimado de planificación no vinculante basado en casas típicas de Tucker y Atlanta, generado con los datos que proporcionaste en línea. Sirve para presupuestar y comparar niveles de alcance — no es una cotización final.",
     "est.doc.disc2": "Tu precio exacto se confirma después de una revisión gratuita en sitio de superficies, acceso, reparaciones, colores y agenda. Apruebas el número final antes de comenzar cualquier trabajo.",
-    "est.doc.disc3": "Totalmente asegurados (responsabilidad de $2M) · Certificados EPA Lead-Safe · Garantía de mano de obra en cada trabajo."
+    "est.doc.disc3": "Totalmente asegurados (responsabilidad de $2M) · Certificados EPA Lead-Safe."
 });

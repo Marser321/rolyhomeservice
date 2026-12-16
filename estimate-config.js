@@ -137,11 +137,10 @@ window.ROLY_ESTIMATE_CONFIG = {
             materialsFactor: 1.0,   // standard two coats
             paintPerGallon: { interior: 45, exterior: 50, cabinets: 55 }, // SuperPaint / SuperPaint / ProClassic
             paintLineKey: 'est.tier.essential.paint', paintLineFallback: 'Sherwin-Williams SuperPaint',
-            warrantyYears: 2,       // never below the site-wide advertised 2-year warranty
             badge: null,
             inclusionKeys: [
                 'est.inc.protect', 'est.inc.spotPrep', 'est.inc.twoCoats',
-                'est.inc.superpaint', 'est.inc.cleanup', 'est.inc.warranty2'
+                'est.inc.superpaint', 'est.inc.cleanup'
             ]
         },
         {
@@ -152,27 +151,25 @@ window.ROLY_ESTIMATE_CONFIG = {
             materialsFactor: 1.05,  // a little extra paint for full-height cut-ins and the touch-up kit
             paintPerGallon: { interior: 60, exterior: 62, cabinets: 75 }, // Duration / Duration / Emerald Urethane
             paintLineKey: 'est.tier.signature.paint', paintLineFallback: 'Sherwin-Williams Duration',
-            warrantyYears: 2,
             badge: 'mostPopular',   // renders the "Most popular" ribbon; only one tier may carry it
             inclusionKeys: [
                 'est.inc.everythingEssential', 'est.inc.fullSand', 'est.inc.caulkPass',
                 'est.inc.duration', 'est.inc.furniture', 'est.inc.colorConsult',
-                'est.inc.touchupKit', 'est.inc.warranty2'
+                'est.inc.touchupKit'
             ]
         },
         {
             id: 'premium',
             nameKey: 'est.tier.premium.name',      nameFallback: 'Premium Shield',
-            taglineKey: 'est.tier.premium.tagline', taglineFallback: 'Maximum prep, top-line paint, longest protection',
+            taglineKey: 'est.tier.premium.tagline', taglineFallback: 'Maximum prep, top-line paint, longest-lasting finish',
             laborMultiplier: 1.35,  // +35% time: deep prep, primer where needed, minor drywall repairs included
             materialsFactor: 1.15,  // primer + extra passes on dark-to-light color changes
             paintPerGallon: { interior: 75, exterior: 78, cabinets: 95 }, // Emerald / Emerald / Emerald Urethane + hard topcoat
             paintLineKey: 'est.tier.premium.paint', paintLineFallback: 'Sherwin-Williams Emerald',
-            warrantyYears: 3,       // extended workmanship warranty is the Premium hook
             badge: null,
             inclusionKeys: [
                 'est.inc.everythingSignature', 'est.inc.deepPrep', 'est.inc.drywallIncluded',
-                'est.inc.emerald', 'est.inc.washIncluded', 'est.inc.warranty3', 'est.inc.checkin'
+                'est.inc.emerald', 'est.inc.washIncluded', 'est.inc.checkin'
             ]
         }
     ],

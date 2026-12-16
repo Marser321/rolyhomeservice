@@ -18,7 +18,7 @@ from pathlib import Path
 from collections import Counter
 
 # ─── Configuration ─────────────────────────────────────────────────────────────
-PROHIBITED_WORDS = ["remodeling", "remodel"]
+PROHIBITED_WORDS = ["remodeling", "remodel", "warranty", "guarantee"]  # Roly no ofrece garantías
 REQUIRED_BRAND = "Roly Home Services"
 REQUIRED_SLOGAN = "Your Property Best Friend"
 REQUIRED_PHONE = "770-769-0008"
@@ -119,7 +119,7 @@ def check_file_exists(base_dir):
 
 def check_prohibited_vocabulary(base_dir):
     """Ensure prohibited words don't appear in any HTML file."""
-    print(f"\n{Colors.BOLD}2. VOCABULARY COMPLIANCE (No 'remodel/remodeling'){Colors.END}")
+    print(f"\n{Colors.BOLD}2. VOCABULARY COMPLIANCE (No 'remodel/remodeling', no warranty/guarantee claims){Colors.END}")
     ok = True
     for page in EXPECTED_PAGES + TOOL_PAGES:
         path = base_dir / page
