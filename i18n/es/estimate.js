@@ -11,7 +11,6 @@ Object.assign(window.__I18N, {
     "estimate.hero.title": "Mira el Precio de tu Pintura en <span>2 Minutos</span>",
     "estimate.hero.sub": "Responde unos toques sobre tus ambientes, exterior o gabinetes. Compara tres niveles de acabado con partidas reales — sin llamadas, sin esperas, sin compromiso.",
     "estimate.hero.cta": "Comenzar Mi Estimado",
-    "estimate.hero.chip2": "EPA Lead-Safe",
     "estimate.hero.chip3": "Sin Compromiso",
 
     /* ---- Wizard section ---- */
@@ -91,7 +90,7 @@ Object.assign(window.__I18N, {
     "estimate.s4.breakdown": "Mira qué hay detrás de este número",
     "estimate.s4.changes.title": "¿Qué podría cambiar el precio?",
     "estimate.s4.changes.body": "Tu precio en sitio puede subir o bajar cuando Roly vea el espacio. Las razones más comunes: daños ocultos de drywall o humedad que aparecen al enmascarar, cambios de color oscuro a claro que piden manos extra, áreas altas o difíciles de alcanzar, requisitos de color de la HOA, ambientes ocupados que necesitan protección extra y coordinación con otros gremios. Siempre apruebas el número exacto antes de comenzar cualquier trabajo.",
-    "estimate.s4.trust": "Certificados EPA Lead-Safe · Preparación cuidadosa, sitios limpios · Sirviendo Tucker y Metro Atlanta",
+    "estimate.s4.trust": "Preparación cuidadosa, sitios limpios · Sirviendo Tucker y Metro Atlanta",
 
     /* ---- Step 5 ---- */
     "estimate.s5.title": "¿A dónde te enviamos tu estimado?",
@@ -239,6 +238,5 @@ Object.assign(window.__I18N, {
     "est.doc.tiersTitle": "Tus tres opciones",
     "est.doc.included": "Qué incluye tu paquete seleccionado",
     "est.doc.disc1": "Este es un estimado de planificación no vinculante basado en casas típicas de Tucker y Atlanta, generado con los datos que proporcionaste en línea. Sirve para presupuestar y comparar niveles de alcance — no es una cotización final.",
-    "est.doc.disc2": "Tu precio exacto se confirma después de una revisión gratuita en sitio de superficies, acceso, reparaciones, colores y agenda. Apruebas el número final antes de comenzar cualquier trabajo.",
-    "est.doc.disc3": "Certificados EPA Lead-Safe."
+    "est.doc.disc2": "Tu precio exacto se confirma después de una revisión gratuita en sitio de superficies, acceso, reparaciones, colores y agenda. Apruebas el número final antes de comenzar cualquier trabajo."
 });

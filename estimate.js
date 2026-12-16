@@ -737,7 +737,6 @@ document.addEventListener('DOMContentLoaded', () => {
             '<div class="est-doc-disclaimer">' +
                 '<p><strong>' + escapeHtml(t('estimate.s4.pill', 'Approximate')) + '.</strong> ' + escapeHtml(t('est.doc.disc1', 'This is a non-binding planning estimate based on typical Tucker & Atlanta homes, produced with the details you provided online. It is useful for budgeting and comparing scope levels — it is not a final quote.')) + '</p>' +
                 '<p>' + escapeHtml(t('est.doc.disc2', 'Your exact price is confirmed after a free on-site review of surfaces, access, repairs, colors, and schedule. You approve the final number before any work starts.')) + '</p>' +
-                '<p>' + escapeHtml(t('est.doc.disc3', 'EPA Lead-Safe certified.')) + '</p>' +
             '</div>' +
             '<p class="est-doc-footer">Roly Home Services · ' + escapeHtml(t('common.logo.slogan', 'Your Property Best Friend')) + ' · 770-769-0008 · rolyhomeservices@gmail.com</p>';
     };
