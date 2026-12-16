@@ -5174,3 +5174,38 @@ html[data-theme="dark"] .est-tier-card.selected {
         padding-top: 2.5mm;
     }
 }
+
+/* --------------------------------------------------------------------------
+   Powered by AD MediaSolution — botón al pie de todas las páginas
+   -------------------------------------------------------------------------- */
+.footer-powered-wrap {
+    display: flex;
+    justify-content: center;
+    padding: 18px 24px 26px;
+}
+
+.footer-powered {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 0.78rem;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.footer-powered strong {
+    color: #FFFFFF;
+    font-weight: 700;
+}
+
+.footer-powered:hover,
+.footer-powered:focus-visible {
+    border-color: var(--color-orange);
+    color: #FFFFFF;
+    background-color: rgba(255, 107, 53, 0.12);
+}

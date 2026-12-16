@@ -18,7 +18,7 @@ from pathlib import Path
 from collections import Counter
 
 # ─── Configuration ─────────────────────────────────────────────────────────────
-PROHIBITED_WORDS = ["remodeling", "remodel", "warranty", "guarantee"]  # Roly no ofrece garantías
+PROHIBITED_WORDS = ["remodeling", "remodel", "warranty", "guarantee", "insured", "$2m"]  # Roly no ofrece garantías ni anuncia seguro
 REQUIRED_BRAND = "Roly Home Services"
 REQUIRED_SLOGAN = "Your Property Best Friend"
 REQUIRED_PHONE = "770-769-0008"
